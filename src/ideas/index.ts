@@ -12,6 +12,7 @@ export * from "./media/Video";
 export * from "./mediated/Frame";
 export * from "./mediated/LostFloor";
 export * from "./modifiers/Collidable";
+export * from "./modifiers/Draggable";
 export * from "./modifiers/Interactable";
 export * from "./modifiers/Tool";
 export * from "./modifiers/Anchor";
