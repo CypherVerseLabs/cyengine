@@ -1,5 +1,6 @@
 import { Idea } from "./idea";
-import { HexColorString, Vector3 } from "three";
+import type { HexColorString } from "./idea";
+import { Vector3 } from "three";
 
 type RefNode = {
   id: string;

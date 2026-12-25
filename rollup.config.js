@@ -6,11 +6,27 @@ import commonjs from "@rollup/plugin-commonjs";
 
 const root = "/"; // = process.platform === "win32" ? path.resolve("/") : "/";
 const external = (id) => {
+  const normalizedId = id.replace(/\\/g, "/");
+
+  // Bundle React Three Cannon instead of emitting node_modules-relative imports.
+  if (
+    normalizedId === "@react-three/cannon" ||
+    normalizedId.includes("/node_modules/@react-three/cannon/")
+  ) return false;
+
+  // Bundle Three.js internal modules, whether package imports or resolved paths.
+  if (
+    normalizedId.startsWith("three/src/") ||
+    normalizedId.startsWith("three/examples/jsm/") ||
+    /\/node_modules\/three\/(src|examples\/jsm)\//.test(normalizedId)
+  ) return false;
+
+  // Keep public framework dependencies external.
   return (
-    id.startsWith("react") ||
-    id.startsWith("three") ||
-    id.startsWith("@react") ||
-    (!id.startsWith(".") && !id.includes("src"))
+    normalizedId.startsWith("react") ||
+    normalizedId.startsWith("three") ||
+    normalizedId.startsWith("@react") ||
+    (!normalizedId.startsWith(".") && !normalizedId.includes("src"))
   );
 };
 const extensions = [".js", ".jsx", ".ts", ".tsx", ".json"];

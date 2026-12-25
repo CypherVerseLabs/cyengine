@@ -1,6 +1,9 @@
 // @ts-ignore
 import * as culori from "culori";
-import { HexColorString } from "three";
+/**
+ * A CSS-style hexadecimal color string, including its leading #.
+ */
+export type HexColorString = `#${string}`;
 
 /**
  * an idea is the fundamental substrate of reality.
@@ -65,7 +68,7 @@ export class Idea {
       h: this.mediation * 360,
     });
 
-    return culori.formatHex(fixedColor);
+    return culori.formatHex(fixedColor) as HexColorString;
   }
 
   getOpposite(): Idea {
